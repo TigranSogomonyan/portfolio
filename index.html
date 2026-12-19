@@ -299,7 +299,17 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .vit .sbar,.vit .sbar button{color:var(--ink)}
 .vit .vtop>*{order:0}
 @media (max-width:760px){.vit .vtop .name{font-size:18px}.vit .vx{font-size:0}.vit .vx::after{content:"✕";font-size:18px}}
-</style></head><body>
+</style><style>
+.kudir-proof{box-sizing:border-box;width:min(100%,36rem);margin:0;padding:clamp(12px,3vw,34px);border:1px solid currentColor;font-variant-numeric:tabular-nums}
+.kudir-proof figcaption,.kudir-sums span{font-size:.75rem;line-height:1.35}
+.kudir-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:.7rem 0;padding:.65rem 0;border-block:1px solid currentColor;font-size:.85rem}
+.kudir-row strong,.kudir-sums strong{white-space:nowrap}
+.kudir-sums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kudir-sums div{display:grid;align-content:start;gap:4px}
+.kudir-sums strong{font-size:clamp(.95rem,2.4vw,1.8rem);letter-spacing:-.03em}
+.kudir-proof p{font-size:.8rem;margin:.75rem 0 0}
+</style>
+</head><body>
 <div class="fw">
 <header class="top">
   <button type="button" class="burger" id="mOpen" aria-label="Меню" aria-controls="menu" aria-expanded="false"><i></i><i></i></button>
@@ -526,6 +536,16 @@ bloomLine({box:'bloomBlackRose',mode:'each',shape:SHAPES.rose,core:'#000000',toa
 <script>
 (function(){
 var C=[
+ {r:'kudir-service',slug:'kudir',t:'КУДиР Сервис',g:'svc',k:'Проверка книги учёта и расчёта НДФЛ для нотариусов',f:1,cover:'k/promo-wide.webp',alt:'k/01-home.webp',ca:2.63,poster:'k/promo.webp',host:'КУДиР Сервис',end:'От суммы в отчёте можно вернуться к строке в книге учёта',fr:[
+  ['Откуда взялась сумма?','Нотариусу нужно не только получить итог из Excel, но и понять, какая строка изменила расчёт. На вымышленном примере видно, что происходит, если исключить одну операцию.','', 'kudir-example'],
+  ['Задача','Нотариусы на общей системе вручную сводят книгу учёта доходов и расходов и считают НДФЛ. Я спроектировал сервис, который собирает отчёт из Excel и помогает проверить исходные строки. Заказчик — бухгалтерская фирма.','k/01-home.webp','web',1.6],
+  ['Итоги сразу','Загрузил КУДиР — получил итоги по кварталам, налоговую базу и проверку данных: пропущенные месяцы, дубли строк, опечатки в суммах.','k/04-demo.webp','web',1.6],
+  ['НДФЛ по шкале 2025+','Прогрессивная шкала 13–22% нарастающим итогом, сроки авансов и подсказка, сколько осталось до следующей ступени.','k/06-ndfl.webp','det',2.069],
+  ['Раздел 3.3 статотчёта','Расходы раскладываются по строкам формы для нотариальной палаты. Итоговые строки считаются сами, двойного счёта не будет.','k/07-stat.webp','det',1.22],
+  ['Тёмная тема','Светлая и тёмная тема с автоопределением. Демо-отчёт открывается без регистрации.','k/09-dark.webp','web',1.6],
+  ['Мобильная версия','Загрузка файла и отчёт работают с телефона.','k/03-mob.webp','mob',0.462],
+  ['Промо-ролик','21 секунда для соцсетей: что делает сервис и как выглядит отчёт.','k/brag.mp4','vid',1.778],
+  ['Под капотом','Laravel, PHP 8.4, генерация Excel / Word / PDF, ЮKassa, Docker. Правила расчёта вынесены в конфиг, 113 автотестов. Код писал вместе с Claude Code: постановка, продукт и решения — мои.','k/08-exp.webp','det',2.72]]},
  {r:'zh-padel-case',t:'ZH Padel',g:'brand',k:'Сайт-конфигуратор чехла для падел-ракетки · витрина',cover:'z/00-cover.webp',alt:'z/08-burgundy.webp',url:'https://tigransogomonyan.github.io/zh-padel-case/',host:'tigransogomonyan.github.io/zh-padel-case',end:'Вещь, которую видно до заказа: цвет, инициалы и 3D в браузере',fr:[['Задача','Игрокам в падел нужен именной кожаный чехол на заказ. Сайт даёт настроить вещь до заказа и присылает заявку со всеми параметрами в миллиметрах.','z/01-home.webp','web',1.6],['Цвет и крепёж','Шесть цветов кожи, плечевой ремень можно снять. Вид в 3D вращается: три четверти, спереди, сбоку, сзади.','z/05-front.webp','web',1.6],['Блинтовый оттиск','Инициалы до трёх знаков, латиница и кириллица, три шрифта, 14–60 мм. Оттиск двигается мышью и ложится по кривизне кожи.','z/07-back.webp','web',1.6],['Цвет','Кожа считается в браузере по снятой карте рельефа, цвет задаёт палитра. Здесь Burgundy.','z/08-burgundy.webp','web',1.6],['Заявка','Конфигурация уходит заявкой: цвет, инициалы, шрифт, размер и положение оттиска, ремень, габариты 284 × 497 × 46 мм. На витрине форма копирует заявку в буфер.','z/09-order.webp','web',1.6],['Мобильная версия','Те же настройки с телефона.',['z/03-mob.webp'],'mobs',0.462],['Под капотом','Один HTML без сборщиков, свой программный 3D-рендер на canvas (WebGL только по ключу), Laravel для приёма заявок, node-сервер, выкладка в GitHub Pages одной командой. Код писал вместе с Claude Code.','z/06-profile.webp','web',1.6]]},
  {r:'mebel-demo',t:'FAM',g:'web',k:'Каталог мебели на заказ · в доработке',cover:'m/00-cover.webp',alt:'m/03-catalog-desktop.webp',url:'https://tigransogomonyan.github.io/mebel-demo/',host:'tigransogomonyan.github.io/mebel-demo',end:'Сайт, который листается как каталог мастерской, а не как интернет-магазин',fr:[
   ['Задача','Семейный мебельный салон друга в Москве. Показать работы без цен, объяснить процесс и довести до заявки на замер. Моё: дизайн, логотип, тексты, сайт.','m/n-home.webp','web',1.6],
@@ -535,15 +555,6 @@ var C=[
   ['Мобильная версия','Главная, каталог и процесс. Внизу всегда панель Telegram / WhatsApp / звонок, попап товара открывается по прямой ссылке.',['m/m-home.webp','m/m-catalog.webp','m/m-how.webp'],'mobs',0.462],
   ['Под капотом','Чистые HTML/CSS/JS, сборка в один файл, строгая CSP, ноль сторонних запросов. Заявки идут в Telegram через посредника, токен не на сайте. Код писал вместе с Claude Code: концепция, дизайн и решения — мои.','m/n-contacts.webp','web',1.633]]},
  {r:'Nordex-Frontend',t:'Nordex',g:'web',k:'Сайт студии цифровых продуктов · RU/EN',cover:'n/00-cover.webp',alt:'n/03-services.webp',host:'Nordex',end:'Сайт, который работает как шрифтовой образец',fr:[['Задача','Одностраничный сайт цифровой студии на двух языках с админкой и формой брифа. Холодный техно-минимализм: монохром и один синий акцент.','n/00-cover.webp','web',1.333],['Hero как шрифтовой образец','Вес каждой буквы заголовка зависит от расстояния до курсора, при скролле заголовок истончается. Эффект только при мыши и без «уменьшения движения», у заголовка есть aria-label.','n/01-home.webp','web',1.983],['Услуги','Три направления: продукт под ключ, выделенная команда, поддержка и развитие. Содержимое разделов приходит из API, правится в админке.','n/03-services.webp','web',1.983],['Процесс','Шесть этапов, на каждом есть результат, который можно посмотреть и обсудить.','n/04-process.webp','web',1.983],['Контакты','Секция инвертируется в тёмную через токены. Бриф с бюджетом и файлом сохраняется в базе и уходит в Telegram, а если Telegram недоступен, заявка всё равно остаётся.','n/05-contact.webp','web',1.983],['Мобильная версия','Та же одностраничная структура на 390 px: контент виден и без JS.',['n/06-mob.webp'],'mobs',0.462],['Под капотом','Nuxt 3 (SSR), Tailwind 4, i18n; Laravel и админка Filament. JSON-LD FAQPage, hreflang, sitemap, OG-обложки на каждый язык. Lighthouse на мобильном: Performance 80, Accessibility 91, Best Practices 100, SEO 100. Код писал вместе с Claude Code.','n/og-ru.webp','web',1.905]]},
- {r:'kudir-service',t:'КУДиР Сервис',g:'svc',k:'Веб-сервис для нотариусов · тестовый стенд',f:1,cover:'k/promo-wide.webp',alt:'k/01-home.webp',ca:2.63,poster:'k/promo.webp',url:'https://kudir.onrender.com/demo',host:'kudir.onrender.com',end:'Книга учёта, которая сама считает налог',fr:[
-  ['Задача','Нотариусы на общей системе вручную сводят книгу учёта доходов и расходов и считают НДФЛ. Сервис делает это из одного Excel-файла. Заказчик — бухгалтерская фирма.','k/01-home.webp','web',1.6],
-  ['Итоги сразу','Загрузил КУДиР — получил итоги по кварталам, налоговую базу и проверку данных: пропущенные месяцы, дубли строк, опечатки в суммах.','k/04-demo.webp','web',1.6],
-  ['НДФЛ по шкале 2025+','Прогрессивная шкала 13–22% нарастающим итогом, сроки авансов и подсказка, сколько осталось до следующей ступени.','k/06-ndfl.webp','det',2.069],
-  ['Раздел 3.3 статотчёта','Расходы раскладываются по строкам формы для нотариальной палаты. Итоговые строки считаются сами, двойного счёта не будет.','k/07-stat.webp','det',1.22],
-  ['Тёмная тема','Светлая и тёмная тема с автоопределением. Демо-отчёт открывается без регистрации.','k/09-dark.webp','web',1.6],
-  ['Мобильная версия','Загрузка файла и отчёт работают с телефона.','k/03-mob.webp','mob',0.462],
-  ['Промо-ролик','21 секунда для соцсетей: что делает сервис и как выглядит отчёт.','k/brag.mp4','vid',1.778],
-  ['Под капотом','Laravel, PHP 8.4, генерация Excel / Word / PDF, ЮKassa, Docker. Правила расчёта вынесены в конфиг, 113 автотестов. Код писал вместе с Claude Code: постановка, продукт и решения — мои.','k/08-exp.webp','det',2.72]]},
  {r:'na-vecher-preview',slug:'na-vecher',t:'НА ВЕЧЕР.',g:'web',k:'Концепт доставки итальянской кухни',f:1,ca:1.6,
   cover:'vecher/date-night.webp',alt:'vecher/menu-mobile.webp',demo:true,
   url:'https://tigransogomonyan.github.io/na-vecher-preview/',host:'tigransogomonyan.github.io/na-vecher-preview',
@@ -559,23 +570,26 @@ C.forEach(function(c,i){var b=document.createElement('button');b.type='button';b
 document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){var f=b.dataset.f;
  document.querySelectorAll('.filters button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
  G.querySelectorAll('.case').forEach(function(c){c.classList.toggle('hide',f!=='all'&&c.dataset.g!==f)})}});
-var V=document.getElementById('viewer'),T=document.getElementById('vTrack'),last;
+var V=document.getElementById('viewer'),T=document.getElementById('vTrack'),last,activeCase;
 var STEPS=[['Задача','С чем пришёл клиент и что мешало.'],['Поиск','Референсы, первые эскизы, отброшенные варианты.'],['Решение','Знак, шрифты, цвета. Главный экран.'],['Детали','Носители, крупные планы, мелочи, которые делают проект.'],['Результат','Что изменилось после запуска.']];
 function shot(s,c){var t=s[3],ar=s[4]||1.6,img='<img src="'+s[2]+'" alt="'+s[0]+'" loading="lazy" decoding="async" width="1600" height="'+Math.round(1600/ar)+'">';
+ if(t==='kudir-example')return '<div class="pic"><figure class="kudir-proof"><figcaption>Учебная книга · вымышленные данные</figcaption><div class="kudir-row"><span>Строка 3 · аренда офиса</span><strong>55&nbsp;000&nbsp;₽</strong></div><div class="kudir-sums"><div><span>До исключения</span><strong>404&nbsp;760&nbsp;₽</strong></div><div><span>После исключения</span><strong>413&nbsp;010&nbsp;₽</strong></div></div><p>Оценка НДФЛ за год изменилась на <strong>8&nbsp;250&nbsp;₽</strong>.</p></figure></div>';
  if(!s[2])return '<div class="pic ph"><span>кадр из '+c.r+'</span></div>';
  if(t==='mobs')return '<div class="pic"><div class="phones">'+s[2].map(function(u){return '<div class="phone" style="--ar:'+ar+'"><img src="'+u+'" alt="'+s[0]+'" loading="lazy" decoding="async" width="600" height="'+Math.round(600/ar)+'"></div>'}).join('')+'</div></div>';
  if(t==='mob')return '<div class="pic"><div class="phone" style="--ar:'+ar+'">'+img+'</div></div>';
  if(t==='det')return '<div class="pic"><div class="detc">'+img+'</div></div>';
  if(t==='vid')return '<div class="pic"><div class="shot vid" style="--ar:'+ar+'"><video src="'+s[2]+'" poster="'+(c.poster||c.cover)+'" controls muted playsinline preload="none"></video></div></div>';
  return '<div class="pic"><div class="shot browser" style="--ar:'+ar+'"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><u>'+(c.host||c.r)+'</u></div>'+img+'</div></div>'}
-function open(i){var c=C[i];last=document.activeElement;document.getElementById('vTitle').textContent=String(i+1).padStart(2,'0')+' / '+c.t;
- if(c.slug&&location.hash!=='#vitrina')history.replaceState(null,'','#'+c.slug);
+function open(i){var c=C[i];if(!c||(!V.hidden&&activeCase===c))return;last=document.activeElement;activeCase=c;document.getElementById('vTitle').textContent=String(i+1).padStart(2,'0')+' / '+c.t;
+ if(c.slug&&location.hash!=='#vitrina'&&location.hash!=='#'+c.slug)history.pushState({portfolioCase:c.slug},'','#'+c.slug);
  V.classList.toggle('demo-case',!!c.demo);
  var demo=c.demo?'<a class="cta" href="'+c.url+'" target="_blank" rel="noopener noreferrer">Открыть демо</a>':'';
  var h='',F=c.fr||STEPS;F.forEach(function(s,k){h+='<section class="frame"><div><span class="big">'+String(k+1).padStart(2,'0')+'</span><h4>'+s[0]+'</h4><p>'+s[1]+'</p>'+(k===0?demo:'')+'</div>'+shot(s,c)+'</section>'});
  h+='<section class="frame end"><q>'+(c.end||'Здесь одна фраза-вывод о проекте')+'</q><span class="mono">'+c.t+' · конец кейса'+(c.url?' · <a href="'+c.url+'" target="_blank" rel="noopener">открыть сайт ↗</a>':'')+'</span></section>';
  T.innerHTML=h;V.hidden=false;document.body.style.overflow='hidden';T.scrollLeft=0;upd();document.getElementById('vClose').focus()}
-function close(){if(location.hash==='#na-vecher')history.replaceState(null,'','#works');V.hidden=true;document.body.style.overflow='';if(last)last.focus()}
+function close(keepHash){var c=activeCase;V.hidden=true;activeCase=null;document.body.style.overflow=location.hash==='#vitrina'?'hidden':'';
+ if(keepHash!==true&&c&&c.slug&&location.hash==='#'+c.slug){if(history.state&&history.state.portfolioCase===c.slug)history.back();else history.replaceState(null,'','#works')}
+ if(last&&last!==document.body)last.focus({preventScroll:true})}
 function cur(){return Math.round(T.scrollLeft/T.clientWidth)}
 function upd(){document.getElementById('vNum').textContent=(cur()+1)+' / '+T.children.length}
 function go(d){T.scrollTo({left:(cur()+d)*T.clientWidth,behavior:'smooth'})}
@@ -583,6 +597,7 @@ T.addEventListener('scroll',function(){clearTimeout(upd.t);upd.t=setTimeout(upd,
 document.getElementById('vPrev').onclick=function(){go(-1)};document.getElementById('vNext').onclick=function(){go(1)};document.getElementById('vClose').onclick=close;
 document.addEventListener('keydown',function(e){if(V.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 G.addEventListener('click',function(e){var b=e.target.closest('.case');if(b)open(+b.dataset.i)});
+addEventListener('hashchange',function(){if(!V.hidden&&activeCase&&activeCase.slug&&location.hash!=='#'+activeCase.slug)close(true)});
 (function(){var S=document.getElementById('stack');if(!S)return;
  C.forEach(function(c,i){var d=document.createElement('article');d.className='panel';
   d.innerHTML='<div class="ph"><img src="'+c.cover+'" alt="'+c.t+'" loading="lazy" decoding="async"></div><div class="tx"><span>'+String(i+1).padStart(2,'0')+' / '+String(C.length).padStart(2,'0')+'</span><h3>'+c.t+'</h3><p>'+c.k+'</p><button type="button" data-i="'+i+'">Смотреть проект</button></div>';
@@ -633,8 +648,8 @@ var V=document.getElementById('vit');
 function route(){var on=location.hash==='#vitrina';V.hidden=!on;document.body.style.overflow=on?'hidden':'';if(on){var S=document.getElementById('stack');S.scrollTop=0;S.dispatchEvent(new Event('scroll'))}}
 addEventListener('hashchange',route);route();
 function linkedCase(){
- if(location.hash!=='#na-vecher')return;
- var card=document.getElementById('na-vecher');
+ var card=document.getElementById(location.hash.slice(1));
+ if(!card||!card.matches('#works-grid .case[id]'))return;
  card.focus({preventScroll:true});card.click();
 }
 addEventListener('hashchange',linkedCase);linkedCase();
