@@ -299,15 +299,6 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .vit .sbar,.vit .sbar button{color:var(--ink)}
 .vit .vtop>*{order:0}
 @media (max-width:760px){.vit .vtop .name{font-size:18px}.vit .vx{font-size:0}.vit .vx::after{content:"✕";font-size:18px}}
-</style><style>
-.kudir-proof{box-sizing:border-box;width:min(100%,36rem);margin:0;padding:clamp(12px,3vw,34px);border:1px solid currentColor;font-variant-numeric:tabular-nums}
-.kudir-proof figcaption,.kudir-sums span{font-size:.75rem;line-height:1.35}
-.kudir-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:.7rem 0;padding:.65rem 0;border-block:1px solid currentColor;font-size:.85rem}
-.kudir-row strong,.kudir-sums strong{white-space:nowrap}
-.kudir-sums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.kudir-sums div{display:grid;align-content:start;gap:4px}
-.kudir-sums strong{font-size:clamp(.95rem,2.4vw,1.8rem);letter-spacing:-.03em}
-.kudir-proof p{font-size:.8rem;margin:.75rem 0 0}
 </style>
 </head><body>
 <div class="fw">
@@ -537,7 +528,7 @@ bloomLine({box:'bloomBlackRose',mode:'each',shape:SHAPES.rose,core:'#000000',toa
 (function(){
 var C=[
  {r:'kudir-service',slug:'kudir',t:'КУДиР Сервис',g:'svc',k:'Проверка книги учёта и расчёта НДФЛ для нотариусов',f:1,cover:'k/promo-wide.webp',alt:'k/01-home.webp',ca:2.63,poster:'k/promo.webp',host:'КУДиР Сервис',end:'От суммы в отчёте можно вернуться к строке в книге учёта',fr:[
-  ['Откуда взялась сумма?','Нотариусу нужно не только получить итог из Excel, но и понять, какая строка изменила расчёт. На вымышленном примере видно, что происходит, если исключить одну операцию.','', 'kudir-example'],
+  ['Откуда взялась сумма?','В учебной книге исключаю расход на аренду офиса в 55&nbsp;000&nbsp;₽. Сервис показывает, какая строка изменила оценку НДФЛ за год: <strong>404&nbsp;760 → 413&nbsp;010&nbsp;₽ (+8&nbsp;250&nbsp;₽)</strong>. Данные вымышленные.','k/kudir-reconciliation.mp4','vid',16/9,'k/kudir-reconciliation-poster.webp','Сверка расходов в КУДиР, 23 секунды, без звука'],
   ['Задача','Нотариусы на общей системе вручную сводят книгу учёта доходов и расходов и считают НДФЛ. Я спроектировал сервис, который собирает отчёт из Excel и помогает проверить исходные строки. Заказчик — бухгалтерская фирма.','k/01-home.webp','web',1.6],
   ['Итоги сразу','Загрузил КУДиР — получил итоги по кварталам, налоговую базу и проверку данных: пропущенные месяцы, дубли строк, опечатки в суммах.','k/04-demo.webp','web',1.6],
   ['НДФЛ по шкале 2025+','Прогрессивная шкала 13–22% нарастающим итогом, сроки авансов и подсказка, сколько осталось до следующей ступени.','k/06-ndfl.webp','det',2.069],
@@ -573,12 +564,11 @@ document.querySelectorAll('.filters button').forEach(function(b){b.onclick=funct
 var V=document.getElementById('viewer'),T=document.getElementById('vTrack'),last,activeCase;
 var STEPS=[['Задача','С чем пришёл клиент и что мешало.'],['Поиск','Референсы, первые эскизы, отброшенные варианты.'],['Решение','Знак, шрифты, цвета. Главный экран.'],['Детали','Носители, крупные планы, мелочи, которые делают проект.'],['Результат','Что изменилось после запуска.']];
 function shot(s,c){var t=s[3],ar=s[4]||1.6,img='<img src="'+s[2]+'" alt="'+s[0]+'" loading="lazy" decoding="async" width="1600" height="'+Math.round(1600/ar)+'">';
- if(t==='kudir-example')return '<div class="pic"><figure class="kudir-proof"><figcaption>Учебная книга · вымышленные данные</figcaption><div class="kudir-row"><span>Строка 3 · аренда офиса</span><strong>55&nbsp;000&nbsp;₽</strong></div><div class="kudir-sums"><div><span>До исключения</span><strong>404&nbsp;760&nbsp;₽</strong></div><div><span>После исключения</span><strong>413&nbsp;010&nbsp;₽</strong></div></div><p>Оценка НДФЛ за год изменилась на <strong>8&nbsp;250&nbsp;₽</strong>.</p></figure></div>';
  if(!s[2])return '<div class="pic ph"><span>кадр из '+c.r+'</span></div>';
  if(t==='mobs')return '<div class="pic"><div class="phones">'+s[2].map(function(u){return '<div class="phone" style="--ar:'+ar+'"><img src="'+u+'" alt="'+s[0]+'" loading="lazy" decoding="async" width="600" height="'+Math.round(600/ar)+'"></div>'}).join('')+'</div></div>';
  if(t==='mob')return '<div class="pic"><div class="phone" style="--ar:'+ar+'">'+img+'</div></div>';
  if(t==='det')return '<div class="pic"><div class="detc">'+img+'</div></div>';
- if(t==='vid')return '<div class="pic"><div class="shot vid" style="--ar:'+ar+'"><video src="'+s[2]+'" poster="'+(c.poster||c.cover)+'" controls muted playsinline preload="none"></video></div></div>';
+ if(t==='vid')return '<div class="pic"><div class="shot vid" style="--ar:'+ar+'"><video src="'+s[2]+'" poster="'+(s[5]||c.poster||c.cover)+'" aria-label="'+(s[6]||s[0])+'" controls muted playsinline preload="none"></video></div></div>';
  return '<div class="pic"><div class="shot browser" style="--ar:'+ar+'"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><u>'+(c.host||c.r)+'</u></div>'+img+'</div></div>'}
 function open(i){var c=C[i];if(!c||(!V.hidden&&activeCase===c))return;last=document.activeElement;activeCase=c;document.getElementById('vTitle').textContent=String(i+1).padStart(2,'0')+' / '+c.t;
  if(c.slug&&location.hash!=='#vitrina'&&location.hash!=='#'+c.slug)history.pushState({portfolioCase:c.slug},'','#'+c.slug);
@@ -587,7 +577,7 @@ function open(i){var c=C[i];if(!c||(!V.hidden&&activeCase===c))return;last=docum
  var h='',F=c.fr||STEPS;F.forEach(function(s,k){h+='<section class="frame"><div><span class="big">'+String(k+1).padStart(2,'0')+'</span><h4>'+s[0]+'</h4><p>'+s[1]+'</p>'+(k===0?demo:'')+'</div>'+shot(s,c)+'</section>'});
  h+='<section class="frame end"><q>'+(c.end||'Здесь одна фраза-вывод о проекте')+'</q><span class="mono">'+c.t+' · конец кейса'+(c.url?' · <a href="'+c.url+'" target="_blank" rel="noopener">открыть сайт ↗</a>':'')+'</span></section>';
  T.innerHTML=h;V.hidden=false;document.body.style.overflow='hidden';T.scrollLeft=0;upd();document.getElementById('vClose').focus()}
-function close(keepHash){var c=activeCase;V.hidden=true;activeCase=null;document.body.style.overflow=location.hash==='#vitrina'?'hidden':'';
+function close(keepHash){var c=activeCase;T.querySelectorAll('video').forEach(function(v){if(!v.paused)v.pause()});V.hidden=true;activeCase=null;document.body.style.overflow=location.hash==='#vitrina'?'hidden':'';
  if(keepHash!==true&&c&&c.slug&&location.hash==='#'+c.slug){if(history.state&&history.state.portfolioCase===c.slug)history.back();else history.replaceState(null,'','#works')}
  if(last&&last!==document.body)last.focus({preventScroll:true})}
 function cur(){return Math.round(T.scrollLeft/T.clientWidth)}
@@ -595,7 +585,7 @@ function upd(){document.getElementById('vNum').textContent=(cur()+1)+' / '+T.chi
 function go(d){T.scrollTo({left:(cur()+d)*T.clientWidth,behavior:'smooth'})}
 T.addEventListener('scroll',function(){clearTimeout(upd.t);upd.t=setTimeout(upd,60)});
 document.getElementById('vPrev').onclick=function(){go(-1)};document.getElementById('vNext').onclick=function(){go(1)};document.getElementById('vClose').onclick=close;
-document.addEventListener('keydown',function(e){if(V.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+document.addEventListener('keydown',function(e){if(V.hidden)return;if(e.key==='Escape')close();if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
 G.addEventListener('click',function(e){var b=e.target.closest('.case');if(b)open(+b.dataset.i)});
 addEventListener('hashchange',function(){if(!V.hidden&&activeCase&&activeCase.slug&&location.hash!=='#'+activeCase.slug)close(true)});
 (function(){var S=document.getElementById('stack');if(!S)return;
